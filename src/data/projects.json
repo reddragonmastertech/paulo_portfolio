@@ -2,14 +2,14 @@
   {
     "id": 1,
     "title": "Lido",
-    "description": "AI-driven platform designed to streamline document processing by extracting structured data with precision",
+    "description": "Lido is an AI-powered document automation platform that transforms unstructured documents (PDFs, scans, receipts, contracts, invoices, statements, etc.) into accurate, structured data tables ready for analysis or downstream workflows. The platform leverages advanced OCR, NLP, and AI document understanding to automate extraction and validation with little to no manual setup, significantly reducing time, cost, and human error in document processing.",
     "image": "/projects/Lido.jpg",
-    "technologies": ["Spring Boot 3.5", "React 19", "PostgreSQL", "Redis", "Google Gemini AI", "RAG", "Docker", "TailwindCSS"],
-    "category": "fullstack",
-    "industry": "AI-powered",
+    "technologies": [ "React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "Google Gemini", "Docker", "Kubernetes", "n8n"],
+    "category": "automation",
+    "industry": "AI-powered platform",
     "website": "https://www.lido.app/",
-    "role": "Team Leader & Backend Developer",
-    "solution": "Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.Built a comprehensive hotel management system with AI-powered chatbot for customer service, role-based access control for staff management, and real-time analytics for business insights.",
+    "role": "Full Stack Developer, AI Automation Engineer",
+    "solution": "Designed and developed an end-to-end intelligent document processing platform that automates ingestion, extraction, validation, and export of structured data with high accuracy using OCR and AI, reducing manual work and enabling seamless integration with business systems.",
     "featured": true
   }
 ]
