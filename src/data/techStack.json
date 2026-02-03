@@ -1,4 +1,5 @@
 {
+  
   "categories": [
     {
       "id": 1,
@@ -14,7 +15,7 @@
         { "name": "CSS3", "icon": "css3", "color": "#1572B6" },
         { "name": "React", "icon": "react", "color": "#61DAFB" },
         { "name": "Next.js", "icon": "nextjs", "color": "#000000" },
-        { "name": "Angular", "icon": "angular", "color": "#DD0031" },
+        { "name": "Vue.js", "icon": "vuejs", "color": "#4FC08D" },
         { "name": "Tailwind CSS", "icon": "tailwindcss", "color": "#06B6D4" },
         { "name": "PostCSS", "icon": "postcss", "color": "#E34F26" },
         { "name": "Sass", "icon": "sass", "color": "#CC6699" },
@@ -36,8 +37,6 @@
         { "name": "Python", "icon": "python", "color": "#3776AB" },
         { "name": "Django", "icon": "django", "color": "#092E20" },
         { "name": "FastAPI", "icon": "fastapi", "color": "#009688" },
-        { "name": "Ruby", "icon": "ruby", "color": "#CC342D" },
-        { "name": "Ruby on Rails", "icon": "rubyonrails", "color": "#CC0000" },
         { "name": "REST API", "icon": "restapi", "color": "#FF6B6B" },
         { "name": "GraphQL", "icon": "graphql", "color": "#E10098" }
       ]
@@ -109,8 +108,13 @@
       "technologies": [
         { "name": "React Native", "icon": "reactnative", "color": "#61DAFB" },
         { "name": "Expo", "icon": "expo", "color": "#000020" },
-        { "name": "Flutter", "icon": "flutter", "color": "#02569B" },
-        { "name": "Dart", "icon": "dart", "color": "#0175C2" }
+        { "name": "Jest", "icon": "jest", "color": "#C21325" },
+        { "name": "Cypress", "icon": "cypress", "color": "#17202C" },
+        { "name": "PyTest", "icon": "pytest", "color": "#0A9EDC" },
+        { "name": "ClickUp", "icon": "clickup", "color": "#7B68EE" },
+        { "name": "Slack", "icon": "slack", "color": "#4A154B" },
+        { "name": "Trello", "icon": "trello", "color": "#0052CC" },
+        { "name": "Jira", "icon": "jira", "color": "#0052CC" }
       ]
     }
   ],

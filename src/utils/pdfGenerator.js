@@ -17,7 +17,7 @@ Full-Stack Developer
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 CONTACT INFORMATION
-📧 Email: giasi@example.com
+📧 Email: alexbritotech@example.com
 📱 Phone: +84 123 456 789
 🔗 LinkedIn: linkedin.com/in/giasinguyen
 📍 Location: Ho Chi Minh City, Vietnam

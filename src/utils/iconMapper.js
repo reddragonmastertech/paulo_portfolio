@@ -5,6 +5,7 @@ import {
   SiSpringboot, 
   SiReact, 
   SiTailwindcss, 
+  SiVuedotjs,
   SiMysql, 
   SiMongodb, 
   SiDocker, 
@@ -53,7 +54,14 @@ import {
   // SiAmazonaws,
   // SiMicrosoftazure,
   SiGooglecloud,
-  SiGithubactions
+  SiGithubactions,
+  SiJest,
+  SiCypress,
+  SiPytest,
+  SiClickup,
+  SiSlack,
+  SiTrello,
+  SiJira
 } from 'react-icons/si'
 
 import { 
@@ -94,6 +102,7 @@ const iconRegistry = {
   SiHtml5,
   SiCss3,
   SiNextdotjs,
+  SiVuedotjs,
   SiAngular,
   SiPostcss,
   SiSass,
@@ -126,6 +135,13 @@ const iconRegistry = {
   // SiMicrosoftazure,
   SiGooglecloud,
   SiGithubactions,
+  SiJest,
+  SiCypress,
+  SiPytest,
+  SiClickup,
+  SiSlack,
+  SiTrello,
+  SiJira,
   // Font Awesome (fa)
   FaDatabase,
   FaMobileAlt,

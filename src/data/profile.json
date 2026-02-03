@@ -3,7 +3,7 @@
     "fullName": "Alexandro Brito",
     "alias": "Alex",
     "location": "Andradina, São Paulo, Brazil",
-    "avatar": "/avatar.png"
+    "avatar": "/myavatar.png"
   },
   "status": {
     "available": true,
@@ -14,8 +14,8 @@
   "devProfile": {
     "title": "Full Stack Developer | AI & Automation Engineer | DevOps & Cloud Engineer",
     "headline": "Experienced Full Stack Developer Specializing in Scalable SaaS Solutions, AI-Powered Applications, and High-Performance Web & Mobile Platforms",
-    "summary": "Full Stack Developer with 6+ years of experience delivering 20+ scalable SaaS platforms and high-performance web and mobile applications across FinTech, Healthcare, and AI-driven domains. Specialized in building modern front-end systems with React, Next.js, and Vue.js, and back-end services using Node.js, Django, and FastAPI supporting 50K+ users. Hands-on experience integrating LLMs, NLP pipelines, and automation workflows to improve product efficiency. Experienced in remote, cross-functional development environments, mentoring 5+ junior engineers, and maintaining production-grade, scalable codebases.",
-    "emphasizing": ["Full Stack Developer", "6+", "FinTech, Healthcare, and AI-driven domains", "React, Next.js, and Vue.js", "Node.js, Django, and FastAPI", "LLMs, NLP pipelines, and automation workflows"]
+    "summary": "Full Stack Developer with 6+ years of experience building and scaling FinTech, Healthcare, and AI-powered SaaS platforms using React, Next.js, Node.js, and Python frameworks. Proven track record delivering production-ready, high-impact features across frontend, backend, and cloud infrastructure in fast-paced startup environments. Highly effective in remote-first teams, collaborating daily in US time zones with founders, product managers, designers, and data teams. Known for strong ownership, adaptability, and the ability to move products from idea to scale.",
+    "emphasizing": ["Full Stack Developer", "6+", "FinTech, Healthcare, and AI-powered SaaS platforms", "React, Next.js, Node.js", "Python frameworks"]
   },
   "services": [
     {
@@ -119,7 +119,7 @@
   ],
   "stats": {
     "projects": {
-      "value": "30+",
+      "value": "20+",
       "label": "Projects"
     },
     "experience": {

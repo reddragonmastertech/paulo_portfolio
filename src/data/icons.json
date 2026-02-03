@@ -54,6 +54,10 @@
       "library": "si",
       "component": "SiAngular"
     },
+    "vuejs" : {
+      "library": "si",
+      "component": "SiVuedotjs"
+    },
     "tailwindcss": {
       "library": "si",
       "component": "SiTailwindcss"
@@ -237,6 +241,34 @@
     "netlify": {
       "library": "si",
       "component": "SiNetlify"
+    },
+    "jest": {
+      "library": "si",
+      "component": "SiJest"
+    },
+    "cypress": {
+      "library": "si",
+      "component": "SiCypress"
+    },
+    "pytest": {
+      "library": "si",
+      "component": "SiPytest"
+    },
+    "clickup": {
+      "library": "si",
+      "component": "SiClickup"
+    },
+    "slack": {
+      "library": "si",
+      "component": "SiSlack"
+    },
+    "trello": {
+      "library": "si",
+      "component": "SiTrello"
+    },
+    "jira": {
+      "library": "si",
+      "component": "SiJira"
     }
   }
 }
