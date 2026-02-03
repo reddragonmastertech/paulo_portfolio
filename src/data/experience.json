@@ -7,12 +7,12 @@
       "period": "August 2024 - Present",
       "location": "Los Angeles, CA, USA",
       "achievements": [
-        "Developed AI-powered platforms using React, FastAPI, and Generative AI APIs, delivering 10+ production-ready features across FinTech and EdTech products",        
-        "Integrated LLM-driven solutions like AI agents and assistants using Python and OpenAI APIs, improving response accuracy and operational efficiency by ~60%",
-        "Architected and implemented scalable system leveraging event-driven and microservices patterns, enabling 30% faster feature delivery with 99.9% uptime",
-        "Automated complex business workflows using n8n and Zapier, reducing manual operational effort by 50% across internal and customer-facing processes",
-        "Supported team execution and technical alignment through code reviews, architectural discussions, and mentoring, improving overall delivery consistency and velocity",
-        "Accelerated development cycles by maintaining high-bandwidth feedback loops with 10+ startups and product teams, leveraged Agile methodologies, Linear, and Slack to ensure seamless cross-functional synchronization and on-time feature delivery"
+        "Developed AI-powered platforms using React, FastAPI, and Generative AI APIs, delivering 10+ production-ready features across FinTech and EdTech products.",        
+        "Integrated LLM-driven solutions like AI agents and assistants using Python and OpenAI APIs, improving response accuracy and operational efficiency by ~60%.",
+        "Architected and implemented scalable system leveraging event-driven and microservices patterns, enabling 30% faster feature delivery with 99.9% uptime.",
+        "Automated complex business workflows using n8n and Zapier, reducing manual operational effort by 50% across internal and customer-facing processes.",
+        "Supported team execution and technical alignment through code reviews, architectural discussions, and mentoring, improving overall delivery consistency and velocity.",
+        "Accelerated development cycles by maintaining high-bandwidth feedback loops with 10+ startups and product teams, leveraged Agile methodologies, Linear, and Slack to ensure seamless cross-functional synchronization and on-time feature delivery."
       ]
     },
     {
@@ -22,12 +22,12 @@
       "period": "May 2022 - July 2024",
       "location": "San Francisco, CA, USA",
       "achievements": [
-        "Scaled Healthcare SaaS platforms using React, Next.js, and NestJS, supporting 50,000+ concurrent users in regulated environments",
-        "Improved frontend speed and UX metrics by 40% by building efficient, production-ready interfaces with React, Next.js, and Tailwind CSS",
-        "Streamlined patient data management through API-driven workflows, cutting manual error rates by 45%",
-        "Launched high-performance React Native mobile applications, driving a 35% increase in mobile adoption across healthcare providers",
-        "Optimized Azure-based cloud infrastructure and CI/CD pipelines, reducing deployment time by 50% while maintaining 99.9% system uptime",
-        "Applied test-driven development practices using Jest and PyTest, achieving 90% test coverage and reducing post-release defects by 40%"
+        "Scaled Healthcare SaaS platforms using React, Next.js, and NestJS, supporting 50,000+ concurrent users in regulated environments.",
+        "Improved frontend speed and UX metrics by 40% by building efficient, production-ready interfaces with React, Next.js, and Tailwind CSS.",
+        "Streamlined patient data management through API-driven workflows, cutting manual error rates by 45%.",
+        "Launched high-performance React Native mobile applications, driving a 35% increase in mobile adoption across healthcare providers.",
+        "Optimized Azure-based cloud infrastructure and CI/CD pipelines, reducing deployment time by 50% while maintaining 99.9% system uptime.",
+        "Applied test-driven development practices using Jest and PyTest, achieving 90% test coverage and reducing post-release defects by 40%."
       ]
     },
     {
@@ -37,12 +37,12 @@
       "period": "March 2020 - April 2022",
       "location": "São Paulo, Brazil",
       "achievements": [
-        "Built scalable FinTech SaaS applications with React, Next.js, and Node.js, improving platform performance and increasing user retention by 30%",
-        "Implemented modern frontend architectures with React, Next.js, and Tailwind CSS, enhancing UI responsiveness and reducing page load times by ~40%",
-        "Engineered secure and scalable backend services using Node.js and Express.js, designing REST APIs that processed 100K+ financial transactions per day with 99.9% service availability",
-        "Designed and optimized MongoDB data models and queries, reducing analytics query latency by 40% for real-time financial dashboards",
-        "Deployed and maintained cloud-native services on AWS using Docker and Kubernetes, sustaining 99.9% uptime in production",
-        "Collaborated with data scientists, designers, and product stakeholders to integrate predictive analytics features, driving 25% higher feature adoption"
+        "Built scalable FinTech SaaS applications with React, Next.js, and Node.js, improving platform performance and increasing user retention by 30%.",
+        "Implemented modern frontend architectures with React, Next.js, and Tailwind CSS, enhancing UI responsiveness and reducing page load times by ~40%.",
+        "Engineered secure and scalable backend services using Node.js and Express.js, designing REST APIs that processed 100K+ financial transactions per day with 99.9% service availability.",
+        "Designed and optimized MongoDB data models and queries, reducing analytics query latency by 40% for real-time financial dashboards.",
+        "Deployed and maintained cloud-native services on AWS using Docker and Kubernetes, sustaining 99.9% uptime in production.",
+        "Collaborated with data scientists, designers, and product stakeholders to integrate predictive analytics features, driving 25% higher feature adoption."
       ]
     }
   ],
