@@ -4,7 +4,7 @@
     "title": "Lido",
     "description": "Lido is an AI-powered document automation platform that transforms unstructured documents (PDFs, scans, receipts, contracts, invoices, statements, etc.) into accurate, structured data tables ready for analysis or downstream workflows. The platform leverages advanced OCR, NLP, and AI document understanding to automate extraction and validation with little to no manual setup, significantly reducing time, cost, and human error in document processing.",
     "image": "/projects/Lido.jpg",
-    "technologies": [ "React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "Google Gemini", "Docker", "Kubernetes", "n8n"],
+    "technologies": [ "React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "GoogleGemini", "Docker", "Kubernetes", "n8n"],
     "category": "automation",
     "industry": "AI-powered platform",
     "website": "https://www.lido.app/",
