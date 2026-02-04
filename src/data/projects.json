@@ -1,15 +1,23 @@
 [
   {
-    "id": 1,
     "title": "Lido",
-    "description": "Lido is an AI-powered document automation platform that transforms unstructured documents (PDFs, scans, receipts, contracts, invoices, statements, etc.) into accurate, structured data tables ready for analysis or downstream workflows. The platform leverages advanced OCR, NLP, and AI document understanding to automate extraction and validation with little to no manual setup, significantly reducing time, cost, and human error in document processing.",
-    "image": "/projects/Lido.jpg",
-    "technologies": [ "React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "GoogleGemini", "Docker", "Kubernetes", "n8n"],
-    "category": "automation",
-    "industry": "AI-powered platform",
-    "website": "https://www.lido.app/",
+    "subtitle": "AI-Powered Document Automation Platform",
+    "description": "Lido is an AI-powered document automationvalidation with little to no manual setup, significantly reducing time, cost, and human error in document processing.",
+    "image": ["/projects/Lido.jpg"],
+    "technologies": ["React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "GoogleGemini", "Docker", "Kubernetes", "n8n"],
+    "category": ["automation", "fullstack"],
+    "industry": ["AI-powered platform", "Document Processing"],
+    "link": "https://www.lido.app/",
     "role": "Full Stack Developer, AI Automation Engineer",
+    "problem": "nd document context and structure, requiring extensive manual configuration and validation.",
     "solution": "Designed and developed an end-to-end intelligent document processing platform that automates ingestion, extraction, validation, and export of structured data with high accuracy using OCR and AI, reducing manual work and enabling seamless integration with business systems.",
-    "featured": true
+    "contribution": [
+      "Architected and implemented the full-stack application using React, FastAPI, and PostgreSQL",
+      "Developed AI-powered document understanding pipeline using Google Gemini and custom NLP models",
+      "Built automated workflow orchestration using n8n for seamless data processing",
+      "Implemented scalable infrastructure on AWS with Docker and Kubernetes",
+      "Created real-time data validation and error handling mechanisms"
+    ],
+    "feature": true
   }
 ]

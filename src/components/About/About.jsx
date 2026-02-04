@@ -223,25 +223,25 @@ function About() {
               
               {/* Quick Stats - Just under summary */}
               <motion.div
-                className="flex flex-wrap gap-[2.25rem]"
+                className="flex items-center justify-between gap-2 sm:gap-4 md:gap-8 lg:gap-[2.25rem]"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-amber-400">{profileData.stats.projects.value}</div>
-                  <div className="text-base text-neutral-500">{profileData.stats.projects.label}</div>
+                <div className="text-center flex-1 min-w-0">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">{profileData.stats.projects.value}</div>
+                  <div className="text-xs sm:text-sm md:text-base text-neutral-500">{profileData.stats.projects.label}</div>
                 </div>
-                <div className="w-px h-[4.5rem] bg-neutral-800"></div>
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-amber-400">{profileData.stats.experience.value}</div>
-                  <div className="text-base text-neutral-500">{profileData.stats.experience.label}</div>
+                <div className="w-px h-[3rem] sm:h-[3.5rem] md:h-[4.5rem] bg-neutral-800 flex-shrink-0"></div>
+                <div className="text-center flex-1 min-w-0">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">{profileData.stats.experience.value}</div>
+                  <div className="text-xs sm:text-sm md:text-base text-neutral-500">{profileData.stats.experience.label}</div>
                 </div>
-                <div className="w-px h-[4.5rem] bg-neutral-800"></div>
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-amber-400">{profileData.stats.dedication.value}</div>
-                  <div className="text-base text-neutral-500">{profileData.stats.dedication.label}</div>
+                <div className="w-px h-[3rem] sm:h-[3.5rem] md:h-[4.5rem] bg-neutral-800 flex-shrink-0"></div>
+                <div className="text-center flex-1 min-w-0">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">{profileData.stats.dedication.value}</div>
+                  <div className="text-xs sm:text-sm md:text-base text-neutral-500">{profileData.stats.dedication.label}</div>
                 </div>
               </motion.div>
             </motion.div>

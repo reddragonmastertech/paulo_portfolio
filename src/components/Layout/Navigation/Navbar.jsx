@@ -415,7 +415,7 @@ function Navbar() {
 
               {/* Action Buttons - Email, WhatsApp, LinkedIn */}
               <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-neutral-800/80 bg-neutral-900/80 backdrop-blur-sm">
-                <p className="text-xs text-neutral-500 mb-4 uppercase tracking-wider">Connect with me</p>
+                <p className="hidden md:block text-xs text-neutral-500 mb-4 uppercase tracking-wider">Connect with me</p>
                 <div className="flex items-center justify-center gap-3">
                   <motion.a
                     href={contactData.contactInfo.email.url}

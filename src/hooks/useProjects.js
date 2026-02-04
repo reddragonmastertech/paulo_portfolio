@@ -11,11 +11,19 @@ export const useProjects = (filter = 'all') => {
   const [error] = useState(null);
 
   // Filter projects based on category with memoization
+  // Now category is an array, so check if filter exists in the category array
   const filteredProjects = useMemo(() => {
     if (!Array.isArray(projects)) return [];
     return filter === 'all' 
       ? projects 
-      : projects.filter(project => project && project.category === filter);
+      : projects.filter(project => {
+          if (!project || !project.category) return false;
+          // Handle both array and string for backward compatibility
+          const categories = Array.isArray(project.category) 
+            ? project.category 
+            : [project.category];
+          return categories.includes(filter);
+        });
   }, [projects, filter]);
 
   return {
@@ -38,7 +46,13 @@ export const getProjectCategories = (projects) => {
 
   const categoriesMap = projects.reduce((acc, project) => {
     if (project && project.category) {
-      acc[project.category] = (acc[project.category] || 0) + 1;
+      // Handle both array and string for backward compatibility
+      const categories = Array.isArray(project.category) 
+        ? project.category 
+        : [project.category];
+      categories.forEach(category => {
+        acc[category] = (acc[category] || 0) + 1;
+      });
     }
     return acc;
   }, {});

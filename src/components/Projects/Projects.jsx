@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react'
-import { FaStar, FaExternalLinkAlt, FaEye } from 'react-icons/fa'
+import { FaStar, FaGlobe, FaEye, FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import { useProjects, getProjectCategories } from '../../hooks/useProjects'
 import SEOHead from '../SEO/SEOHead'
 import { SEO_CONFIGS } from '../SEO/seoConfigs'
@@ -65,6 +65,25 @@ function Projects() {
         .tech-icon-wrapper:hover .tech-icon-svg {
           filter: grayscale(0) !important;
         }
+        .solution-scrollbar {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(168, 85, 247, 0.5) rgba(39, 39, 42, 0.3);
+        }
+        .solution-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        .solution-scrollbar::-webkit-scrollbar-track {
+          background: rgba(39, 39, 42, 0.3);
+          border-radius: 10px;
+        }
+        .solution-scrollbar::-webkit-scrollbar-thumb {
+          background: linear-gradient(180deg, rgba(168, 85, 247, 0.8), rgba(139, 92, 246, 0.8));
+          border-radius: 10px;
+          border: 2px solid rgba(39, 39, 42, 0.3);
+        }
+        .solution-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: linear-gradient(180deg, rgba(168, 85, 247, 1), rgba(139, 92, 246, 1));
+        }
       `}</style>
       <section className="section-padding py-20">
         <div className="max-w-6xl mx-auto">
@@ -112,7 +131,7 @@ function Projects() {
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
                 <ProjectCard 
-                  key={project.id} 
+                  key={`${project.title}-${index}`} 
                   project={project} 
                   index={index}
                   onImageClick={handleImageClick}
@@ -201,10 +220,15 @@ function ProjectCard({ project, index, onImageClick }) {
 
   const handleVisitSite = (e) => {
     e.stopPropagation()
-    if (project.website) {
-      window.open(project.website, '_blank', 'noopener,noreferrer')
+    if (project.link) {
+      window.open(project.link, '_blank', 'noopener,noreferrer')
     }
   }
+
+  // Get first image from image array
+  const projectImage = Array.isArray(project.image) && project.image.length > 0 
+    ? project.image[0] 
+    : project.image || ''
 
   return (
     <motion.article
@@ -214,15 +238,15 @@ function ProjectCard({ project, index, onImageClick }) {
       exit={{ opacity: 0, scale: 0.95 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="group relative h-full flex flex-col"
+      className="group relative flex flex-col"
     >
-      <div className={`h-full flex flex-col bg-neutral-900/60 backdrop-blur-sm rounded-2xl border transition-all duration-500 overflow-hidden hover:border-amber-500/30 hover:shadow-xl hover:shadow-amber-500/10 ${
-        project.featured 
+      <div className={`flex flex-col bg-neutral-900/60 backdrop-blur-sm rounded-2xl border transition-all duration-500 overflow-hidden hover:border-amber-500/30 hover:shadow-xl hover:shadow-amber-500/10 ${
+        project.feature 
           ? 'border-amber-500/20 shadow-lg shadow-amber-500/5' 
           : 'border-neutral-800'
       }`}>
         {/* Featured Badge */}
-        {project.featured && (
+        {project.feature && (
           <div className="absolute top-3 right-3 z-10">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-neutral-900 text-xs font-medium shadow-lg">
               <FaStar className="w-3 h-3" />
@@ -237,7 +261,7 @@ function ProjectCard({ project, index, onImageClick }) {
         >
           {!imageError ? (
             <img
-              src={project.image}
+              src={projectImage}
               alt={project.title}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
               onError={() => setImageError(true)}
@@ -258,33 +282,40 @@ function ProjectCard({ project, index, onImageClick }) {
           </div>
         </div>
 
-        {/* Project Title - 10-15% of card height */}
-        <div className="px-4 py-3 flex-shrink-0 border-b border-neutral-800/50 flex items-center justify-between gap-2">
-          <h3 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors duration-300 line-clamp-2 flex-1">
-            {project.title}
-          </h3>
+        {/* Project Title and Subtitle - 10-15% of card height */}
+        <div className="px-4 py-3 flex-shrink-0 border-b border-neutral-800/50 flex items-start justify-between gap-2">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors duration-300 line-clamp-2 mb-1">
+              {project.title}
+            </h3>
+            {project.subtitle && (
+              <p className="text-sm text-neutral-400 italic line-clamp-1">
+                {project.subtitle}
+              </p>
+            )}
+          </div>
           {/* Visit Site Icon Button */}
-          {project.website && (
+          {project.link && (
             <button
               onClick={handleVisitSite}
-              className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 group/btn"
+              className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 group/btn cursor-pointer"
               title="Visit Website"
               aria-label="Visit Website"
             >
-              <FaExternalLinkAlt className="w-3.5 h-3.5 group-hover/btn:scale-110 transition-transform" />
+              <FaGlobe className="w-3.5 h-3.5 group-hover/btn:scale-110 transition-transform" />
             </button>
           )}
         </div>
 
         {/* Technologies Icons - 5-10% of card height */}
-        <div className="px-4 py-3 flex items-center gap-2 flex-wrap flex-shrink-0 technologies-container">
+        <div className="px-4 py-3 pb-4 flex items-center gap-2 flex-wrap flex-shrink-0 technologies-container">
           {project.technologies && project.technologies.length > 0 ? (
             project.technologies.slice(0, 8).map((tech, i) => {
               const TechIcon = getTechIcon(tech)
               const isImageIcon = typeof TechIcon === 'object' && TechIcon?.type === 'image'
               const techColor = getTechColor(tech)
               
-              const uniqueClass = `tech-icon-${project.id}-${i}`
+              const uniqueClass = `tech-icon-${project.title}-${i}`
               
               return (
                 <div
@@ -294,7 +325,7 @@ function ProjectCard({ project, index, onImageClick }) {
                 >
                   {techColor && !isImageIcon && (
                     <style>{`
-                      .${uniqueClass}:hover .tech-icon-svg {
+                      .${uniqueClass} .tech-icon-svg {
                         filter: grayscale(0) !important;
                         color: ${techColor} !important;
                       }
@@ -304,13 +335,14 @@ function ProjectCard({ project, index, onImageClick }) {
                     <img 
                       src={TechIcon.src} 
                       alt={tech}
-                      className="w-4 h-4 object-contain filter grayscale group-hover/tech:grayscale-0 transition-all duration-300"
+                      className="w-4 h-4 object-contain filter grayscale-0 transition-all duration-300"
                     />
                   ) : (
                     <TechIcon 
                       className="w-4 h-4 transition-all duration-300 tech-icon-svg" 
-                      style={{ 
-                        filter: 'grayscale(1)',
+                      style={techColor ? { 
+                        color: techColor
+                      } : { 
                         color: 'rgb(163 163 163)'
                       }}
                     />
@@ -330,9 +362,154 @@ function ProjectCard({ project, index, onImageClick }) {
   )
 }
 
+// Image Carousel Component
+function ImageCarousel({ images, title }) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [imageErrors, setImageErrors] = useState({})
+
+  const imagesArray = Array.isArray(images) ? images : images ? [images] : []
+
+  const handleNext = (e) => {
+    e.stopPropagation()
+    setCurrentIndex((prev) => (prev + 1) % imagesArray.length)
+  }
+
+  const handlePrev = (e) => {
+    e.stopPropagation()
+    setCurrentIndex((prev) => (prev - 1 + imagesArray.length) % imagesArray.length)
+  }
+
+  const handleImageError = (index) => {
+    setImageErrors(prev => ({ ...prev, [index]: true }))
+  }
+
+  if (imagesArray.length === 0) {
+    return (
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50 flex items-center justify-center">
+        <span className="text-6xl font-bold text-neutral-600">{title?.charAt(0) || '?'}</span>
+      </div>
+    )
+  }
+
+  if (imagesArray.length === 1) {
+    return (
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50">
+        {!imageErrors[0] ? (
+          <img
+            src={imagesArray[0]}
+            alt={title}
+            className="w-full h-full object-cover"
+            onError={() => handleImageError(0)}
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-6xl font-bold text-neutral-600">{title?.charAt(0) || '?'}</span>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  if (imagesArray.length === 2) {
+    return (
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50">
+        {!imageErrors[0] ? (
+          <img
+            src={imagesArray[0]}
+            alt={title}
+            className="w-full h-full object-cover"
+            onError={() => handleImageError(0)}
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-6xl font-bold text-neutral-600">{title?.charAt(0) || '?'}</span>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // Carousel for 3+ images
+  return (
+    <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50 group">
+      {/* Images Container */}
+      <div className="relative w-full h-full">
+        {imagesArray.map((image, index) => (
+          <motion.div
+            key={index}
+            className="absolute inset-0"
+            initial={false}
+            animate={{
+              x: `${(index - currentIndex) * 100}%`,
+              opacity: Math.abs(index - currentIndex) <= 1 ? 1 : 0
+            }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+          >
+            {!imageErrors[index] ? (
+              <img
+                src={image}
+                alt={`${title} - Image ${index + 1}`}
+                className="w-full h-full object-cover"
+                onError={() => handleImageError(index)}
+                loading="lazy"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                <span className="text-6xl font-bold text-neutral-600">{title?.charAt(0) || '?'}</span>
+              </div>
+            )}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Navigation Arrows */}
+      {imagesArray.length > 2 && (
+        <>
+          <button
+            onClick={handlePrev}
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-neutral-700/50 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+            aria-label="Previous image"
+          >
+            <FaChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            onClick={handleNext}
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm border border-neutral-700/50 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+            aria-label="Next image"
+          >
+            <FaChevronRight className="w-4 h-4" />
+          </button>
+        </>
+      )}
+
+      {/* Dots Indicator */}
+      {imagesArray.length > 2 && (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+          {imagesArray.map((_, index) => (
+            <button
+              key={index}
+              onClick={(e) => {
+                e.stopPropagation()
+                setCurrentIndex(index)
+              }}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                index === currentIndex
+                  ? 'bg-white w-6'
+                  : 'bg-white/50 hover:bg-white/75'
+              }`}
+              aria-label={`Go to image ${index + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 // Project Detail Modal Component
 function ProjectDetailModal({ project, onClose }) {
-  const [imageError, setImageError] = useState(false)
 
   // Get technology icons (same as ProjectCard)
   const getTechIcon = (techName) => {
@@ -363,16 +540,16 @@ function ProjectDetailModal({ project, onClose }) {
     const categoryMap = {
       fullstack: 'Full Stack',
       frontend: 'Frontend',
-      backend: 'Backend'
+      backend: 'Backend',
+      automation: 'Automation'
     }
-    return categoryMap[category] || category
+    return categoryMap[category] || category.charAt(0).toUpperCase() + category.slice(1)
   }
 
-  const handleImageClick = () => {
-    if (project.website) {
-      window.open(project.website, '_blank', 'noopener,noreferrer')
-    }
-  }
+  // Get images array
+  const projectImages = Array.isArray(project.image) && project.image.length > 0 
+    ? project.image 
+    : project.image ? [project.image] : []
 
   // Handle ESC key to close modal
   useEffect(() => {
@@ -404,157 +581,260 @@ function ProjectDetailModal({ project, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-6xl min-h-[85vh] my-8 bg-neutral-900 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl flex flex-col"
+        className="relative w-full max-w-6xl max-h-[90vh] my-8 bg-neutral-900 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl flex flex-col"
       >
-        {/* Modal Content - Two Column Layout */}
-        <div className="flex flex-col lg:flex-row flex-1 min-h-0 pt-6 pb-6">
-          {/* Left Section - Image, Category & Industry, Technology Icons */}
-          <div className="lg:w-3/5 flex flex-col">
-            {/* Project Image - Clickable */}
-            <div 
-              className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50 cursor-pointer group"
-              onClick={handleImageClick}
-            >
-              {!imageError ? (
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onError={() => setImageError(true)}
-                  loading="lazy"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
-                  <span className="text-6xl font-bold text-neutral-600">{project.title.charAt(0)}</span>
-                </div>
-              )}
-              {/* Click indicator overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 px-4 py-2 bg-neutral-900/80 backdrop-blur-sm rounded-lg border border-neutral-700">
-                  <FaExternalLinkAlt className="w-4 h-4 text-white" />
-                  <span className="text-white text-sm font-medium">Visit Website</span>
-                </div>
+        {/* Modal Content - Responsive Layout */}
+        <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
+          {/* Mobile/Tablet: Single Column | Desktop: Left Section - 60% width */}
+          <div className="lg:w-[60%] flex flex-col border-r border-neutral-800">
+            {/* Project Image Carousel - Fixed on mobile */}
+            <div className="w-full flex-shrink-0">
+              <ImageCarousel images={projectImages} title={project.title} />
+            </div>
+
+            {/* Desktop: Category, Industry, Technology Icons */}
+            <div className="hidden lg:flex lg:flex-col">
+              {/* Category Tags */}
+              <div className="px-6 py-4 border-b border-neutral-800 flex items-center gap-3 flex-wrap">
+                {project.category && Array.isArray(project.category) && project.category.length > 0 && (
+                  project.category.map((cat, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                      {getCategoryLabel(cat)}
+                    </span>
+                  ))
+                )}
+                {project.category && !Array.isArray(project.category) && (
+                  <span className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                    {getCategoryLabel(project.category)}
+                  </span>
+                )}
+                {/* Visit Website Icon Button */}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-auto flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 cursor-pointer"
+                    title="Visit Website"
+                    aria-label="Visit Website"
+                  >
+                    <FaGlobe className="w-4 h-4" />
+                  </a>
+                )}
               </div>
-            </div>
 
-            {/* Category & Industry */}
-            <div className="px-6 py-4 border-b border-neutral-800 flex items-center gap-3 flex-wrap">
-              {project.category && (
-                <span className="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-sm font-medium">
-                  {getCategoryLabel(project.category)}
-                </span>
-              )}
-              {project.industry && (
-                <span className="px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 text-sm font-medium">
-                  {project.industry}
-                </span>
-              )}
-            </div>
+              {/* Industry Tags */}
+              <div className="px-6 py-4 border-b border-neutral-800 flex items-center gap-3 flex-wrap">
+                {project.industry && Array.isArray(project.industry) && project.industry.length > 0 && (
+                  project.industry.map((ind, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                      {ind}
+                    </span>
+                  ))
+                )}
+                {project.industry && !Array.isArray(project.industry) && (
+                  <span className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                    {project.industry}
+                  </span>
+                )}
+              </div>
 
-            {/* Technology Icons */}
-            <div className="px-6 py-4 flex items-center gap-3 flex-wrap">
-              {project.technologies && project.technologies.length > 0 ? (
-                project.technologies.map((tech, i) => {
-                  const TechIcon = getTechIcon(tech)
-                  const isImageIcon = typeof TechIcon === 'object' && TechIcon?.type === 'image'
-                  const techColor = getTechColor(tech)
-                  const uniqueClass = `modal-tech-icon-${project.id}-${i}`
-                  
-                  return (
-                    <div key={i}>
-                      {techColor && !isImageIcon && (
-                        <style>{`
-                          .${uniqueClass}:hover .modal-tech-icon-svg {
-                            filter: grayscale(0) !important;
-                            color: ${techColor} !important;
-                          }
-                        `}</style>
-                      )}
-                      <div
-                        className={`${uniqueClass} w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-800/50 border border-neutral-700/50 hover:border-amber-500/30 transition-all duration-300 group/modal-tech`}
-                        title={tech}
-                      >
-                        {isImageIcon ? (
-                          <img 
-                            src={TechIcon.src} 
-                            alt={tech}
-                            className="w-5 h-5 object-contain filter grayscale group-hover/modal-tech:grayscale-0 transition-all duration-300"
-                          />
-                        ) : (
-                          <TechIcon 
-                            className="w-5 h-5 transition-all duration-300 modal-tech-icon-svg" 
-                            style={{ 
-                              filter: 'grayscale(1)',
-                              color: 'rgb(163 163 163)'
-                            }}
-                          />
+              {/* Technology Icons */}
+              <div className="px-6 py-4 flex-1 flex items-center gap-4 flex-wrap content-start">
+                {project.technologies && project.technologies.length > 0 ? (
+                  project.technologies.map((tech, i) => {
+                    const TechIcon = getTechIcon(tech)
+                    const isImageIcon = typeof TechIcon === 'object' && TechIcon?.type === 'image'
+                    const techColor = getTechColor(tech)
+                    const uniqueClass = `modal-tech-icon-${project.title}-${i}`
+                    
+                    return (
+                      <div key={i}>
+                        {techColor && !isImageIcon && (
+                          <style>{`
+                            .${uniqueClass} .modal-tech-icon-svg {
+                              filter: grayscale(0) !important;
+                              color: ${techColor} !important;
+                            }
+                          `}</style>
                         )}
+                        <div
+                          className={`${uniqueClass} w-12 h-12 flex items-center justify-center rounded-lg bg-neutral-800/50 border border-neutral-700/50 hover:border-amber-500/30 transition-all duration-300 group/modal-tech`}
+                          title={tech}
+                        >
+                          {isImageIcon ? (
+                            <img 
+                              src={TechIcon.src} 
+                              alt={tech}
+                              className="w-7 h-7 object-contain filter grayscale-0 transition-all duration-300"
+                            />
+                          ) : (
+                            <TechIcon 
+                              className="w-7 h-7 transition-all duration-300 modal-tech-icon-svg" 
+                              style={techColor ? { 
+                                color: techColor
+                              } : { 
+                                color: 'rgb(163 163 163)'
+                              }}
+                            />
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )
-                })
-              ) : null}
+                    )
+                  })
+                ) : null}
+              </div>
             </div>
           </div>
 
-          {/* Right Section - Title, Description, Solution (fixed), Visit aligned with Tech */}
-          <div className="lg:w-2/5 flex flex-col min-h-0 border-t lg:border-t-0 lg:border-l border-neutral-800">
-            {/* Project Title */}
-            <div className="px-6 py-6 border-b border-neutral-800 flex items-start justify-between gap-4 flex-shrink-0">
+          {/* Desktop: Right Section - 40% width | Mobile: Scrollable Content */}
+          <div className="lg:w-[40%] flex flex-col min-h-0 overflow-hidden">
+            {/* Title and Role - Fixed */}
+            <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800 flex items-start justify-between gap-4 flex-shrink-0">
               <div className="flex-1">
-                <h2 className="text-3xl font-bold text-white mb-2">{project.title}</h2>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-yellow-400 mb-2">{project.title}</h2>
                 {project.role && (
-                  <p className="text-neutral-400 text-sm">{project.role}</p>
+                  <p className="text-white text-sm sm:text-base italic">{project.role}</p>
                 )}
               </div>
               {/* Visit Website Icon Button */}
-              {project.website && (
+              {project.link && (
                 <a
-                  href={project.website}
+                  href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 group/btn"
+                  className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 cursor-pointer"
                   title="Visit Website"
                   aria-label="Visit Website"
                 >
-                  <FaExternalLinkAlt className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
+                  <FaGlobe className="w-4 h-4" />
                 </a>
               )}
             </div>
 
-            {/* Description - divider under */}
-            <div className="px-6 py-6 border-b border-neutral-800 flex-shrink-0">
-              <h3 className="text-sm font-semibold text-amber-400 mb-3 uppercase tracking-wider">Description</h3>
-              <p className="text-neutral-300 leading-relaxed">{project.description}</p>
-            </div>
+            {/* Scrollable Content Section */}
+            <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="flex-1 min-h-0 overflow-y-auto solution-scrollbar">
+                {/* Description */}
+                <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800">
+                  <h3 className="text-base sm:text-lg font-semibold text-blue-400 mb-3">Description</h3>
+                  <p className="text-white text-sm sm:text-base leading-relaxed">{project.description}</p>
+                </div>
 
-            {/* Solution - fixed height, scroll inside when overflow */}
-            {project.solution && (
-              <div className="flex flex-col flex-shrink-0 px-6 py-6 border-b border-neutral-800">
-                <h3 className="text-sm font-semibold text-amber-400 mb-3 uppercase tracking-wider">Solution</h3>
-                <div className="h-[200px] max-h-[200px] min-h-0 shrink-0 overflow-y-auto overflow-x-hidden pr-1 solution-scrollbar">
-                  <p className="text-neutral-300 leading-relaxed italic pr-1">{project.solution}</p>
+                {/* Problem */}
+                {project.problem && (
+                  <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800">
+                    <h3 className="text-base sm:text-lg font-semibold text-red-400 mb-3">Problem</h3>
+                    <p className="text-white text-sm sm:text-base leading-relaxed">{project.problem}</p>
+                  </div>
+                )}
+
+                {/* Solution */}
+                <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800 lg:border-b-0">
+                  <h3 className="text-base sm:text-lg font-semibold text-green-400 mb-3">Solution</h3>
+                  {project.solution && (
+                    <p className="text-white text-sm sm:text-base leading-relaxed mb-4">{project.solution}</p>
+                  )}
+                  {project.contribution && Array.isArray(project.contribution) && project.contribution.length > 0 && (
+                    <ul className="space-y-3">
+                      {project.contribution.map((contrib, idx) => (
+                        <li key={idx} className="text-white text-sm sm:text-base leading-relaxed flex items-start gap-3">
+                          <span className="text-purple-300 text-xl leading-none mt-1 flex-shrink-0" style={{ textShadow: '0 0 8px rgba(196, 181, 253, 0.5)' }}>•</span>
+                          <span className="flex-1 pl-2">{contrib}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Mobile/Tablet: Technology Icons */}
+                <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800 lg:hidden">
+                  <h3 className="text-base sm:text-lg font-semibold text-amber-400 mb-3">Skills</h3>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    {project.technologies && project.technologies.length > 0 ? (
+                      project.technologies.map((tech, i) => {
+                        const TechIcon = getTechIcon(tech)
+                        const isImageIcon = typeof TechIcon === 'object' && TechIcon?.type === 'image'
+                        const techColor = getTechColor(tech)
+                        const uniqueClass = `modal-tech-icon-mobile-${project.title}-${i}`
+                        
+                        return (
+                          <div key={i}>
+                            {techColor && !isImageIcon && (
+                              <style>{`
+                                .${uniqueClass} .modal-tech-icon-svg {
+                                  filter: grayscale(0) !important;
+                                  color: ${techColor} !important;
+                                }
+                              `}</style>
+                            )}
+                            <div
+                              className={`${uniqueClass} w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-lg bg-neutral-800/50 border border-neutral-700/50 hover:border-amber-500/30 transition-all duration-300 group/modal-tech`}
+                              title={tech}
+                            >
+                              {isImageIcon ? (
+                                <img 
+                                  src={TechIcon.src} 
+                                  alt={tech}
+                                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain filter grayscale-0 transition-all duration-300"
+                                />
+                              ) : (
+                                <TechIcon 
+                                  className="w-6 h-6 sm:w-7 sm:h-7 transition-all duration-300 modal-tech-icon-svg" 
+                                  style={techColor ? { 
+                                    color: techColor
+                                  } : { 
+                                    color: 'rgb(163 163 163)'
+                                  }}
+                                />
+                              )}
+                            </div>
+                          </div>
+                        )
+                      })
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Mobile/Tablet: Category Tags */}
+                <div className="px-4 sm:px-6 py-4 sm:py-6 border-b border-neutral-800 lg:hidden">
+                  <h3 className="text-base sm:text-lg font-semibold text-amber-400 mb-3">Category</h3>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    {project.category && Array.isArray(project.category) && project.category.length > 0 && (
+                      project.category.map((cat, idx) => (
+                        <span key={idx} className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                          {getCategoryLabel(cat)}
+                        </span>
+                      ))
+                    )}
+                    {project.category && !Array.isArray(project.category) && (
+                      <span className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                        {getCategoryLabel(project.category)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Mobile/Tablet: Industry Tags */}
+                <div className="px-4 sm:px-6 py-4 sm:py-6 lg:hidden">
+                  <h3 className="text-base sm:text-lg font-semibold text-blue-400 mb-3">Industry</h3>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    {project.industry && Array.isArray(project.industry) && project.industry.length > 0 && (
+                      project.industry.map((ind, idx) => (
+                        <span key={idx} className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                          {ind}
+                        </span>
+                      ))
+                    )}
+                    {project.industry && !Array.isArray(project.industry) && (
+                      <span className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                        {project.industry}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            )}
-
-            {/* Spacer: pushes Visit to bottom so it aligns with Technologies row */}
-            <div className="flex-1 min-h-0" />
-
-            {/* Visit Button - same row as Technologies (bottom), divider above */}
-            {project.website && (
-              <div className="px-6 py-4 border-t border-neutral-800 flex-shrink-0 flex items-center">
-                <a
-                  href={project.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-900 font-semibold transition-all duration-300 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40"
-                >
-                  <FaExternalLinkAlt className="w-4 h-4" />
-                  <span>Visit Website</span>
-                </a>
-              </div>
-            )}
+            </div>
           </div>
         </div>
       </motion.div>
