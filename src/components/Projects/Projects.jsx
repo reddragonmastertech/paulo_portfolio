@@ -393,12 +393,12 @@ function ImageCarousel({ images, title }) {
 
   if (imagesArray.length === 1) {
     return (
-      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50">
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50 flex items-center justify-center">
         {!imageErrors[0] ? (
           <img
             src={imagesArray[0]}
             alt={title}
-            className="w-full h-full object-cover"
+            className="max-w-full max-h-full w-auto h-auto object-contain"
             onError={() => handleImageError(0)}
             loading="lazy"
           />
@@ -413,12 +413,12 @@ function ImageCarousel({ images, title }) {
 
   if (imagesArray.length === 2) {
     return (
-      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50">
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-800/50 flex items-center justify-center">
         {!imageErrors[0] ? (
           <img
             src={imagesArray[0]}
             alt={title}
-            className="w-full h-full object-cover"
+            className="max-w-full max-h-full w-auto h-auto object-contain"
             onError={() => handleImageError(0)}
             loading="lazy"
           />
@@ -439,7 +439,7 @@ function ImageCarousel({ images, title }) {
         {imagesArray.map((image, index) => (
           <motion.div
             key={index}
-            className="absolute inset-0"
+            className="absolute inset-0 flex items-center justify-center"
             initial={false}
             animate={{
               x: `${(index - currentIndex) * 100}%`,
@@ -451,7 +451,7 @@ function ImageCarousel({ images, title }) {
               <img
                 src={image}
                 alt={`${title} - Image ${index + 1}`}
-                className="w-full h-full object-cover"
+                className="max-w-full max-h-full w-auto h-auto object-contain"
                 onError={() => handleImageError(index)}
                 loading="lazy"
               />
@@ -586,25 +586,25 @@ function ProjectDetailModal({ project, onClose }) {
         {/* Modal Content - Responsive Layout */}
         <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
           {/* Mobile/Tablet: Single Column | Desktop: Left Section - 60% width */}
-          <div className="lg:w-[60%] flex flex-col border-r border-neutral-800">
+          <div className="lg:w-[60%] flex flex-col border-r border-neutral-800 min-w-0 overflow-hidden flex-1 min-h-0">
             {/* Project Image Carousel - Fixed on mobile */}
             <div className="w-full flex-shrink-0">
               <ImageCarousel images={projectImages} title={project.title} />
             </div>
 
             {/* Desktop: Category, Industry, Technology Icons */}
-            <div className="hidden lg:flex lg:flex-col">
+            <div className="hidden lg:flex lg:flex-col min-w-0 flex-1 min-h-0 overflow-hidden">
               {/* Category Tags */}
-              <div className="px-6 py-4 border-b border-neutral-800 flex items-center gap-3 flex-wrap">
+              <div className="px-4 xl:px-6 py-3 xl:py-4 border-b border-neutral-800 flex items-center gap-2 xl:gap-3 flex-wrap min-w-0 flex-shrink-0">
                 {project.category && Array.isArray(project.category) && project.category.length > 0 && (
                   project.category.map((cat, idx) => (
-                    <span key={idx} className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                    <span key={idx} className="px-2 xl:px-3 py-1 xl:py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs xl:text-sm font-medium flex-shrink-0">
                       {getCategoryLabel(cat)}
                     </span>
                   ))
                 )}
                 {project.category && !Array.isArray(project.category) && (
-                  <span className="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-sm font-medium">
+                  <span className="px-2 xl:px-3 py-1 xl:py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs xl:text-sm font-medium flex-shrink-0">
                     {getCategoryLabel(project.category)}
                   </span>
                 )}
@@ -614,33 +614,33 @@ function ProjectDetailModal({ project, onClose }) {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 cursor-pointer"
+                    className="ml-auto flex-shrink-0 w-8 h-8 xl:w-10 xl:h-10 flex items-center justify-center rounded-lg bg-neutral-800/50 hover:bg-amber-500/20 border border-neutral-700/50 hover:border-amber-500/50 text-neutral-400 hover:text-amber-400 transition-all duration-300 cursor-pointer"
                     title="Visit Website"
                     aria-label="Visit Website"
                   >
-                    <FaGlobe className="w-4 h-4" />
+                    <FaGlobe className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
                   </a>
                 )}
               </div>
 
               {/* Industry Tags */}
-              <div className="px-6 py-4 border-b border-neutral-800 flex items-center gap-3 flex-wrap">
+              <div className="px-4 xl:px-6 py-3 xl:py-4 border-b border-neutral-800 flex items-center gap-2 xl:gap-3 flex-wrap min-w-0 flex-shrink-0">
                 {project.industry && Array.isArray(project.industry) && project.industry.length > 0 && (
                   project.industry.map((ind, idx) => (
-                    <span key={idx} className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                    <span key={idx} className="px-2 xl:px-3 py-1 xl:py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs xl:text-sm font-medium flex-shrink-0">
                       {ind}
                     </span>
                   ))
                 )}
                 {project.industry && !Array.isArray(project.industry) && (
-                  <span className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-sm font-medium">
+                  <span className="px-2 xl:px-3 py-1 xl:py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs xl:text-sm font-medium flex-shrink-0">
                     {project.industry}
                   </span>
                 )}
               </div>
 
               {/* Technology Icons */}
-              <div className="px-6 py-4 flex-1 flex items-center gap-4 flex-wrap content-start">
+              <div className="px-4 xl:px-6 py-4 flex-1 min-h-0 flex items-center gap-2 xl:gap-3 2xl:gap-4 flex-wrap content-start overflow-y-auto">
                 {project.technologies && project.technologies.length > 0 ? (
                   project.technologies.map((tech, i) => {
                     const TechIcon = getTechIcon(tech)
@@ -659,18 +659,18 @@ function ProjectDetailModal({ project, onClose }) {
                           `}</style>
                         )}
                         <div
-                          className={`${uniqueClass} w-12 h-12 flex items-center justify-center rounded-lg bg-neutral-800/50 border border-neutral-700/50 hover:border-amber-500/30 transition-all duration-300 group/modal-tech`}
+                          className={`${uniqueClass} w-8 h-8 xl:w-10 xl:h-10 2xl:w-12 2xl:h-12 flex items-center justify-center rounded-lg bg-neutral-800/50 border border-neutral-700/50 hover:border-amber-500/30 transition-all duration-300 group/modal-tech flex-shrink-0`}
                           title={tech}
                         >
                           {isImageIcon ? (
                             <img 
                               src={TechIcon.src} 
                               alt={tech}
-                              className="w-7 h-7 object-contain filter grayscale-0 transition-all duration-300"
+                              className="w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7 object-contain filter grayscale-0 transition-all duration-300"
                             />
                           ) : (
                             <TechIcon 
-                              className="w-7 h-7 transition-all duration-300 modal-tech-icon-svg" 
+                              className="w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7 transition-all duration-300 modal-tech-icon-svg" 
                               style={techColor ? { 
                                 color: techColor
                               } : { 

@@ -2,21 +2,122 @@
   {
     "title": "Lido",
     "subtitle": "AI-Powered Document Automation Platform",
-    "description": "Lido is an AI-powered document automationvalidation with little to no manual setup, significantly reducing time, cost, and human error in document processing.",
+    "description": "Lido is a scalable AI-driven document automation platform that transforms unstructured PDFs and scanned documents into accurate, structured data for business workflows",
     "image": ["/projects/Lido.jpg"],
     "technologies": ["React", "JavaScript", "TailwindCSS", "FastAPI", "PostgreSQL", "Redis", "AWS", "GoogleGemini", "Docker", "Kubernetes", "n8n"],
-    "category": ["automation", "fullstack"],
-    "industry": ["AI-powered platform", "Document Processing"],
+    "category": ["Automation", "Full Stack", "AI-powered"],
+    "industry": ["Productivity"],
     "link": "https://www.lido.app/",
     "role": "Full Stack Developer, AI Automation Engineer",
-    "problem": "nd document context and structure, requiring extensive manual configuration and validation.",
+    "problem": "Organizations spend significant time and effort manually extracting and validating data from diverse document types (invoices, contracts, statements), leading to errors, slow workflows, and high operational costs. Legacy solutions often require complex setup, templates, and significant maintenance.",
     "solution": "Designed and developed an end-to-end intelligent document processing platform that automates ingestion, extraction, validation, and export of structured data with high accuracy using OCR and AI, reducing manual work and enabling seamless integration with business systems.",
     "contribution": [
-      "Architected and implemented the full-stack application using React, FastAPI, and PostgreSQL",
-      "Developed AI-powered document understanding pipeline using Google Gemini and custom NLP models",
-      "Built automated workflow orchestration using n8n for seamless data processing",
-      "Implemented scalable infrastructure on AWS with Docker and Kubernetes",
-      "Created real-time data validation and error handling mechanisms"
+      "Engineered UI/UX components in React & Tailwind CSS for intuitive document uploads, configuration, and results visualization.",
+      "Built robust backend services with FastAPI, handling asynchronous processing, API endpoints, and secure data flows.Developed AI-powered document understanding pipeline using Google Gemini and custom NLP models",
+      "Utilized Google Gemini and custom AI pipelines to implement high-accuracy OCR + NLP for extracting structured fields from varied document layouts.",
+      "Architected scalable infrastructure with Docker, Kubernetes, and AWS to support heavy batch processing and reliable uptime.",
+      "Integrated PostgreSQL and Redis to manage state, caching, and fast retrieval of processed document metadata.",
+      "Automated workflows using n8n for triggers like cloud-folder ingestion, downstream exports (CSV/ERP sync), and recurring processing tasks."
+    ],
+    "feature": true
+  },
+  {
+    "title": "Reflect",
+    "subtitle": "AI-Powered Knowledge Management Platform",
+    "description": "AI-enhanced knowledge management and networked note-taking platform leveraging GPT-4 to help users capture, organize, and interact with their thoughts and notes intuitively.",
+    "image": ["/projects/Reflect1.png", "/projects/Reflect2.png", "/projects/Reflect3.png", "/projects/Reflect4.png"],
+    "technologies": ["TypeScript", "React", "Next.js", "TailwindCSS", "Node.js", "NestJS", "PostgreSQL", "OpenAI", "AWS", "Docker", "Kubernetes"],
+    "category": ["AI-powered", "Full Stack"],
+    "industry": ["Productivity"],
+    "link": "https://www.reflect.app/",
+    "role": "Full Stack Developer, AI Engineer",
+    "problem": "Traditional note-taking tools often lack intelligent context, searchability, and semantic organization, making it difficult for users to retrieve insights and connect ideas across disparate notes.",
+    "solution": "Developed a full-stack platform that integrates advanced AI to provide semantic search, backlinking, voice transcription, and interactive AI assistants so users can efficiently capture ideas, synthesize knowledge, and derive insights.",
+    "contribution": [
+      "Architected and implemented responsive, performant user interfaces using React/Next.js with Tailwind CSS, ensuring seamless note creation and navigation across devices.",
+      "Designed and developed scalable RESTful APIs with Node.js/NestJS and PostgreSQL to manage secure user data, note relationships, real-time syncing, and AI interaction workflows.",
+      "Integrated OpenAI GPT-4 and Whisper models to enable contextual AI features like summaries, semantic search, automated takeaways, conversation with notes, and voice-to-text transcription.",
+      "Implemented robust authentication, end-to-end encryption, calendar integration, and cross-platform synchronization to enhance data privacy, security, and user productivity."
+    ],
+    "feature": true
+  },
+  {
+    "title": "Zing Coach",
+    "subtitle": "AI-driven fitness platform & Mobile Apps",
+    "description": "AI-driven fitness platform offering personalized workout plans, real-time form guidance, and adaptive coaching across web and mobile interfaces, built with a modern full-stack architecture leveraging React, FastAPI, and React Native.",
+    "image": ["/projects/ZingCoach1.png", "/projects/ZingCoach2.png", "/projects/ZingCoach3.png"],
+    "technologies": ["React", "Next.js", "TailwindCSS", "FastAPI", "React Native", "REST API",  "PostgreSQL", "OpenAI", "AWS", "Docker", "Kubernetes"],
+    "category": ["AI-powered", "Full Stack", "Mobile"],
+    "industry": ["Fitness"],
+    "link": "https://www.zing.coach/",
+    "role": "Full Stack Developer, Mobile Developer, AI Engineer",
+    "problem": "Traditional fitness apps deliver generic static workouts that fail to adapt to individual needs, lacking real-time feedback and personalized progression, often resulting in low engagement and inconsistent results.",
+    "solution": "Zing Coach solves this by combining AI personalization, computer vision motion tracking, and continuous adaptation of training plans to each user’s performance, lifestyle, and goals across devices.",
+    "contribution": [
+      "Designed & implemented the web and mobile architecture using React with Tailwind CSS for the web dashboard and React Native for cross-platform fitness apps, ensuring consistent UI/UX and performance across devices.",
+      "Built AI-driven backend services with Python and FastAPI, integrating generative AI models to power customized workout generation, adaptive progression logic, and natural language Coach Chat interactions, optimizing request/response throughput and scalability.",
+      "Led integration of real-time analytics and computer vision workflows, enabling motion tracking and form feedback that enhances workout effectiveness and safety, and orchestrated data flows between client apps and AI components.",
+      "Collaborated on end-to-end user journey infrastructure, including secure authentication, personalization pipelines, Apple Health sync, activity tracking, and user progress visualization, significantly boosting user engagement and retention."
+    ],
+    "feature": true
+  },
+  {
+    "title": "Thoughtly",
+    "subtitle": "AI-powered voice automation platform",
+    "description": "Thoughtly is an AI-powered voice automation platform that enables businesses to deploy fully integrated AI call centers with CRM-driven workflows at enterprise scale and ultra-low cost.",
+    "image": ["/projects/Thoughtly.png"],
+    "technologies": ["React", "Next.js", "TailwindCSS", "FastAPI", "PostgreSQL", "OpenAI", "AWS", "Docker", "Kubernetes", "n8n"],
+    "category": ["AI-powered", "Automation", "Full Stack"],
+    "industry": ["Telecommunications"],
+    "link": "https://www.thoughtly.com/",
+    "role": "Full Stack Developer, AI Automation Engineer, AI Engineer, DevOps Engineer",
+    "problem": "Traditional call centers are expensive, slow to scale, and heavily dependent on human agents, leading to high operational costs and inconsistent customer engagement.",
+    "solution": "Thoughtly solves this by providing configurable AI voice agents integrated directly into CRM systems, enabling automated inbound and outbound calls with real-time analytics, A/B testing, and measurable ROI.",
+    "contribution": [
+      "Built and scaled full-stack features using React, Tailwind CSS, FastAPI, and PostgreSQL to support AI-driven voice workflows and CRM integrations.",
+      "Developed and integrated AI voice agents using OpenAI APIs and voice processing pipelines for automated inbound and outbound sales and support calls.",
+      "Designed automation workflows with n8n, Redis, and event-driven logic to handle call orchestration, follow-ups, and real-time analytics.",
+      "Deployed and optimized a containerized, cloud-native infrastructure using Docker, Kubernetes, and AWS to support high-volume, low-latency call operations at scale."
+    ],
+    "feature": true
+  },
+  {
+    "title": "GenePlanet",
+    "subtitle": "Healthcare Mobile Application",
+    "description": "A comprehensive health and preventive care mobile application that centralizes users’ genetic, blood test, fitness, and lifestyle data to generate personalized health insights and recommendations.",
+    "image": ["/projects/GenePlanet5.png", "/projects/GenePlanet1.jpg", "/projects/GenePlanet2.jpg", "/projects/GenePlanet3.jpg", "/projects/GenePlanet4.jpg"],
+    "technologies": ["React Native", "Expo", "Firebase", "REST API"],
+    "category": ["Full Stack", "Mobile"],
+    "industry": ["Healthcare"],
+    "link": "https://geneplanet.com/",
+    "role": "Mobile Developer, Full Stack Developer",
+    "problem": "Many individuals lack a unified digital platform to understand and improve their health by integrating genetic predispositions, lifestyle data, and test results into meaningful guidance.",
+    "solution": "The app collects user health inputs (questionnaires, metrics like BMI/heart rate, DNA/blood test results, and fitness data via HealthKit/Google Fit), calculates a personalized Health Score, and provides tailored lifestyle recommendations and progress tracking.",
+    "contribution": [
+      "Led development of the cross-platform mobile app using React Native, enabling seamless functionality on both Android and iOS.",
+      "Built and integrated modules for data collection & sync with HealthKit (iOS) and Google Fit (Android), automating steps and activity tracking for real-time Health Score recalculations.",
+      "Designed and implemented core UI flows for user onboarding, questionnaire inputs, health metric visualization, and results dashboards, providing an intuitive user experience.",
+      "Worked on backend APIs and state management for secure health data handling, real-time progress tracking, and personalized recommendations, ensuring scalable full-stack performance."
+    ],
+    "feature": true
+  },
+  {
+    "title": "Mundo Invest",
+    "subtitle": "Finincial Invest Analytics Platform",
+    "description": "A comprehensive financial planning and investment analytics web platform that helps users organize their entire financial life and make smarter investment decisions through personalized insights, risk analysis, and goal-based portfolio optimization.",
+    "image": ["/projects/Mundoinvest1.png", "/projects/Mundoinvest2.png", "/projects/Mundoinvest3.png"],
+    "technologies": ["React", "Next.js", "TailwindCSS", "Node.js", "NestJS", "REST API", "PostgreSQL", "AWS", "Docker", "Kubernetes"],
+    "category": ["Full Stack"],
+    "industry": ["FinTech"],
+    "link": "https://www.mundoinvest.com.br/",
+    "role": "Full Stack Developer",
+    "problem": "Individual investors often struggle to understand their financial health, assess portfolio risks, and align investments with personal life goals using fragmented tools or manual spreadsheets.",
+    "solution": "The platform centralizes financial planning, investment tracking, risk alerts, and goal-oriented projections in a modern, intuitive interface that adapts to each user’s unique profile and investment data.",
+    "contribution": [
+      "Led full stack development of the platform using React and Next.js for responsive, server-rendered UI components that deliver dynamic data views, interactive charts, and user onboarding workflows.",
+      "Implemented Node.js APIs and PostgreSQL database schemas to securely manage user profiles, investment assets, risk metrics, and personalized recommendation logic.",
+      "Integrated external financial data sources and built robust portfolio analytics tools that calculate risk indicators (e.g., Sharpe ratio) and provide alerts for potential portfolio issues.",
+      "Optimized application performance and developer workflows with SSR/SSG, RESTful endpoints, authentication, and client-side state management to ensure fast, scalable user experiences across devices."
     ],
     "feature": true
   }
