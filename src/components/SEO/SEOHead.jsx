@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 
 const SEOHead = ({ 
   title = "Alex Dev Portfolio - Full Stack Developer",
-  description = "Professional Full Stack Developer specializing in Java, Spring Boot, React, and modern web technologies.",
-  keywords = "portfolio, full stack developer, java developer, react developer, spring boot, javascript, web development",
-  image = "/logo.png",
-  url = "https://giasinguyen.vercel.app/",
+  description = "Experienced Full Stack Developer Specializing in Scalable SaaS Solutions, AI-Powered Applications, and High-Performance Web & Mobile Platforms.",
+  keywords = "portfolio, full stack developer, javascript developer, react developer, python, typescript, web development",
+  image = "/logo-bg.png",
+  url = "https://alexbritofulldevjs.netlify.app/",
   type = "website"
 }) => {
   useEffect(() => {
